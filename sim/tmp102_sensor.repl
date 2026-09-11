@@ -1,0 +1,3 @@
+// Instancie le modele TMP102 (defini dans TMP102.cs) sur le controleur
+// I2C1 de la carte, a l'adresse 7 bits standard 0x48 (ADD0 relie a GND).
+sensorTmp102: Sensors.TMP102 @ i2c1 0x48

@@ -1,0 +1,37 @@
+1. Installer la toolchain ARM
+bash
+sudo apt update
+sudo apt install gcc-arm-none-eabi
+arm-none-eabi-gcc --version
+2. Récupérer le projet dans la VM
+
+Copie tout le dossier sonde-temperature-stm32 dans la VM (dossier partagé, clé USB, scp, ou re-télécharge le zip si la VM a accès au web).
+
+3. Compiler (script bash, équivalent de build.bat)
+Il y a build.sh à la racine du projet .
+
+4. Installer Renode sur Sparky
+bash
+wget https://builds.renode.io/renode-latest.deb
+sudo apt install ./renode-latest.deb
+renode --version
+
+5. Compiler et lancer
+bash
+cd sonde-temperature-stm32
+./build.sh
+cd sim
+renode stm32_tmp102.resc
+
+---
+Ce qu'on regarde :
+
+Exactement le même protocole que sous Windows : attends 15 secondes sans rien taper, observe si une deuxième ligne T=xx.xxC finit par apparaître dans l'UART (pas juste la première).
+---
+
+En cas de bug : 
+start
+pause
+cpu PC
+sysbus ReadDoubleWord 0x40000024
+i2c1.sensorTmp102 Temperature 50

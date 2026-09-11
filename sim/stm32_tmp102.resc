@@ -1,0 +1,67 @@
+# Sonde temperature STM32 + TMP102 (Renode)
+# Charge le firmware sur une STM32F4 Discovery virtuelle, instancie un
+# modele TMP102 sur le bus I2C1, et ouvre un terminal UART.
+
+using sysbus
+
+$name?="tmp102_probe"
+mach create $name
+
+machine LoadPlatformDescription @platforms/boards/stm32f4_discovery-kit.repl
+
+# --- Capteur TMP102 custom ---
+# Renode compile le code source a la volee, pas besoin d'outil supplementaire.
+include @TMP102.cs
+EnsureTypeIsLoaded "Antmicro.Renode.Peripherals.Sensors.TMP102"
+
+# Ajoute l'instance sur le bus I2C1 (voir tmp102_sensor.repl)
+machine LoadPlatformDescription @tmp102_sensor.repl
+
+# Regle la temperature AVANT le demarrage du CPU (donc aucun risque de
+# perturber une transaction I2C en cours, contrairement a un changement
+# tape en direct dans le moniteur pendant que ca tourne).
+# MODIFIE CETTE VALEUR puis relance Renode pour chaque nouvelle capture :
+i2c1.sensorTmp102 Temperature 23.0
+
+# Charge le firmware compile (adapte le chemin si besoin)
+$bin?=@../firmware/build/sonde_temperature.elf
+macro reset
+"""
+    sysbus LoadELF $bin
+"""
+runMacro $reset
+
+# Ouvre une fenetre "analyzer" pour voir le texte envoye sur USART2
+showAnalyzer sysbus.usart2
+
+# Active la trace des acces au peripherique I2C1 (visible dans le moniteur
+# comme un journal d'analyseur logique : chaque transaction, donnees)
+logLevel -1 i2c1
+sysbus LogPeripheralAccess i2c1 true
+
+# --- Demonstration automatique : plusieurs temperatures differentes ---
+# emulation RunFor avance la simulation d'une duree fixe puis rend la
+# main au script. Entre deux RunFor, on change la temperature du
+# capteur simule -- une seule execution de ce script suffit a voir
+# plusieurs valeurs differentes defiler automatiquement dans l'UART,
+# sans aucune action manuelle.
+
+emulation RunFor "8.0"
+i2c1.sensorTmp102 Temperature 28.5
+
+emulation RunFor "8.0"
+i2c1.sensorTmp102 Temperature 15.0
+
+emulation RunFor "8.0"
+i2c1.sensorTmp102 Temperature 35.5
+
+emulation RunFor "8.0"
+i2c1.sensorTmp102 Temperature 21.75
+
+# La simulation continue de tourner en continu apres ces 4 phases,
+# avec la derniere temperature reglee (21.75C).
+# IMPORTANT : "start" (asynchrone, rend la main immediatement) et non
+# "emulation RunFor" (bloquant : le moniteur reste fige jusqu'a
+# l'ecoulement complet de la duree demandee -- avec une valeur enorme
+# comme "999999", ca revient a bloquer le moniteur indefiniment).
+start
