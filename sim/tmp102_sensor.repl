@@ -1,3 +1,6 @@
-// Instancie le modele TMP102 (defini dans TMP102.cs) sur le controleur
-// I2C1 de la carte, a l'adresse 7 bits standard 0x48 (ADD0 relie a GND).
+// Instancie les trois capteurs simules (definis dans TMP102.cs, SHT31.cs
+// et BH1750.cs) sur le controleur I2C1 de la carte, chacun a sa propre
+// adresse 7 bits -- aucun conflit, c'est le principe meme du bus I2C.
 sensorTmp102: Sensors.TMP102 @ i2c1 0x48
+sensorSht31: Sensors.SHT31 @ i2c1 0x44
+sensorBh1750: Sensors.BH1750 @ i2c1 0x23

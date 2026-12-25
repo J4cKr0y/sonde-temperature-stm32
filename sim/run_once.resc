@@ -1,11 +1,11 @@
 # Script Renode "one-shot" : charge le firmware, force une temperature
 # donnee via la variable $temp (a passer avec -e "$temp=XX.X" en ligne
-# de commande), laisse tourner juste assez pour la toute premiere
-# lecture au demarrage (celle dont on a la preuve qu'elle reussit a
-# chaque fois, sans exception, tout au long de ce projet), capture la
-# sortie UART dans un fichier texte (pas de fenetre graphique), puis
-# quitte proprement. Concu pour etre invoque plusieurs fois de suite
-# par un script hote (voir ../run_demo.sh), une fois par temperature.
+# de commande), laisse tourner quelques secondes, capture la sortie
+# UART dans un fichier texte (pas de fenetre graphique), puis quitte
+# proprement. Concu pour etre invoque plusieurs fois de suite par un
+# script hote (voir ../run_demo.sh). Conserve comme solution de
+# secours, meme si la session continue (stm32_tmp102.resc) fonctionne
+# desormais correctement de bout en bout.
 
 using sysbus
 
@@ -19,6 +19,10 @@ machine LoadPlatformDescription @platforms/boards/stm32f4_discovery-kit.repl
 
 include @TMP102.cs
 EnsureTypeIsLoaded "Antmicro.Renode.Peripherals.Sensors.TMP102"
+include @SHT31.cs
+EnsureTypeIsLoaded "Antmicro.Renode.Peripherals.Sensors.SHT31"
+include @BH1750.cs
+EnsureTypeIsLoaded "Antmicro.Renode.Peripherals.Sensors.BH1750"
 machine LoadPlatformDescription @tmp102_sensor.repl
 
 $bin?=@../firmware/build/sonde_temperature.elf
@@ -28,20 +32,12 @@ macro reset
 """
 runMacro $reset
 
-# Redirige la sortie UART vers un fichier (pas de fenetre GUI) :
-# fonctionne en mode --console / headless comme en mode graphique.
 sysbus.usart2 CreateFileBackend $outfile true
 
-# Regle la temperature AVANT le demarrage du CPU : c'est cette toute
-# premiere lecture, effectuee juste apres le boot, qui s'est revelee
-# fiable a 100% tout au long des tests -- bien plus fiable que de
-# compter sur la boucle principale pour boucler indefiniment.
 i2c1.sensorTmp102 Temperature $temp
 
 start
 
-# Duree generalement tres largement suffisante pour laisser le temps a
-# la toute premiere lecture (boot + I2C immediat) de s'achever.
-emulation RunFor "1.0"
+emulation RunFor "2.0"
 
 quit

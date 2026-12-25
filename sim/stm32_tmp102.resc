@@ -1,27 +1,28 @@
-# Sonde temperature STM32 + TMP102 (Renode)
-# Charge le firmware sur une STM32F4 Discovery virtuelle, instancie un
-# modele TMP102 sur le bus I2C1, et ouvre un terminal UART.
+# Mini serre connectee : STM32 + TMP102 + SHT31 + BH1750 (Renode)
+# Charge le firmware sur une STM32F4 Discovery virtuelle, instancie les
+# trois capteurs I2C simules (temperature, humidite, luminosite) sur le
+# bus I2C1, et ouvre un terminal UART.
 
 using sysbus
 
-$name?="tmp102_probe"
+$name?="serre_probe"
 mach create $name
 
 machine LoadPlatformDescription @platforms/boards/stm32f4_discovery-kit.repl
 
-# --- Capteur TMP102 custom ---
+# --- Capteurs custom ---
 # Renode compile le code source a la volee, pas besoin d'outil supplementaire.
 include @TMP102.cs
 EnsureTypeIsLoaded "Antmicro.Renode.Peripherals.Sensors.TMP102"
 
-# Ajoute l'instance sur le bus I2C1 (voir tmp102_sensor.repl)
-machine LoadPlatformDescription @tmp102_sensor.repl
+include @SHT31.cs
+EnsureTypeIsLoaded "Antmicro.Renode.Peripherals.Sensors.SHT31"
 
-# Regle la temperature AVANT le demarrage du CPU (donc aucun risque de
-# perturber une transaction I2C en cours, contrairement a un changement
-# tape en direct dans le moniteur pendant que ca tourne).
-# MODIFIE CETTE VALEUR puis relance Renode pour chaque nouvelle capture :
-i2c1.sensorTmp102 Temperature 23.0
+include @BH1750.cs
+EnsureTypeIsLoaded "Antmicro.Renode.Peripherals.Sensors.BH1750"
+
+# Ajoute les trois instances sur le bus I2C1 (voir tmp102_sensor.repl)
+machine LoadPlatformDescription @tmp102_sensor.repl
 
 # Charge le firmware compile (adapte le chemin si besoin)
 $bin?=@../firmware/build/sonde_temperature.elf
@@ -39,29 +40,40 @@ showAnalyzer sysbus.usart2
 logLevel -1 i2c1
 sysbus LogPeripheralAccess i2c1 true
 
-# --- Demonstration automatique : plusieurs temperatures differentes ---
+# --- Demonstration automatique : une "journee dans la serre" ---
 # emulation RunFor avance la simulation d'une duree fixe puis rend la
-# main au script. Entre deux RunFor, on change la temperature du
-# capteur simule -- une seule execution de ce script suffit a voir
-# plusieurs valeurs differentes defiler automatiquement dans l'UART,
-# sans aucune action manuelle.
+# main au script. Entre deux RunFor, on change les valeurs des trois
+# capteurs simules -- une seule execution de ce script suffit a voir
+# l'evolution de la temperature, de l'humidite et de la luminosite
+# defiler automatiquement dans l'UART, sans aucune action manuelle.
 
+# Matin frais, humide, peu lumineux
+i2c1.sensorTmp102 Temperature 14.0
+i2c1.sensorSht31 Humidity 85
+i2c1.sensorBh1750 Lux 120
 emulation RunFor "8.0"
-i2c1.sensorTmp102 Temperature 28.5
 
+# Matinee : ca se rechauffe, le soleil monte
+i2c1.sensorTmp102 Temperature 21.5
+i2c1.sensorSht31 Humidity 65
+i2c1.sensorBh1750 Lux 2500
 emulation RunFor "8.0"
-i2c1.sensorTmp102 Temperature 15.0
 
+# Midi : chaud, sec, tres lumineux
+i2c1.sensorTmp102 Temperature 33.0
+i2c1.sensorSht31 Humidity 40
+i2c1.sensorBh1750 Lux 15000
 emulation RunFor "8.0"
-i2c1.sensorTmp102 Temperature 35.5
 
+# Soir : ca se calme
+i2c1.sensorTmp102 Temperature 19.0
+i2c1.sensorSht31 Humidity 72
+i2c1.sensorBh1750 Lux 300
 emulation RunFor "8.0"
-i2c1.sensorTmp102 Temperature 21.75
 
 # La simulation continue de tourner en continu apres ces 4 phases,
-# avec la derniere temperature reglee (21.75C).
+# avec les dernieres valeurs reglees (soir).
 # IMPORTANT : "start" (asynchrone, rend la main immediatement) et non
 # "emulation RunFor" (bloquant : le moniteur reste fige jusqu'a
-# l'ecoulement complet de la duree demandee -- avec une valeur enorme
-# comme "999999", ca revient a bloquer le moniteur indefiniment).
+# l'ecoulement complet de la duree demandee).
 start

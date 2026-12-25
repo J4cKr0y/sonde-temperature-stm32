@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 1860" width="740" height="1860" font-family="Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<title>Mini serre connectée — schéma de câblage (2 feuilles)</title>
+<rect width="740" height="1860" fill="#ffffff"/>
+<text x="370.0" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#111">Mini serre connectée — feuille 1/2 : capteurs I2C et UART</text>
+<line x1="40" y1="50" x2="65" y2="50" stroke="#d32f2f" stroke-width="3"/>
+<text x="71" y="54" font-size="11" fill="#333">3V3</text>
+<line x1="155" y1="50" x2="180" y2="50" stroke="#212121" stroke-width="3"/>
+<text x="186" y="54" font-size="11" fill="#333">GND</text>
+<line x1="270" y1="50" x2="295" y2="50" stroke="#e6a100" stroke-width="3"/>
+<text x="301" y="54" font-size="11" fill="#333">SCL</text>
+<line x1="385" y1="50" x2="410" y2="50" stroke="#1e88e5" stroke-width="3"/>
+<text x="416" y="54" font-size="11" fill="#333">SDA</text>
+<line x1="500" y1="50" x2="525" y2="50" stroke="#2e7d32" stroke-width="3"/>
+<text x="531" y="54" font-size="11" fill="#333">UART TX</text>
+<line x1="615" y1="50" x2="640" y2="50" stroke="#7b1fa2" stroke-width="3"/>
+<text x="646" y="54" font-size="11" fill="#333">UART RX</text>
+<rect x="40" y="75" width="680" height="115" rx="8" fill="#e8f0fe" stroke="#274c9b" stroke-width="2"/>
+<text x="470" y="105" text-anchor="middle" font-size="16" font-weight="bold" fill="#13306d">STM32F4 DISCOVERY</text>
+<text x="470" y="124" text-anchor="middle" font-size="11" fill="#13306d">STM32F407VG</text>
+<circle cx="400" cy="146" r="5" fill="#2b6cff" stroke="#13306d"/>
+<text x="412" y="150" font-size="10" fill="#13306d">B1 USER (intégré) → PA0 · EXTI0</text>
+<text x="470" y="181" text-anchor="middle" font-size="10" fill="#13306d">PD12 / PD13 / PD14 → feuille 2</text>
+<text x="90" y="156" text-anchor="middle" font-size="9" fill="#555">I2C1_SCL</text>
+<text x="90" y="172" text-anchor="middle" font-size="11" font-weight="bold" fill="#111">PB6</text>
+<text x="150" y="156" text-anchor="middle" font-size="9" fill="#555">alim. 3,3 V</text>
+<text x="150" y="172" text-anchor="middle" font-size="11" font-weight="bold" fill="#111">3V</text>
+<text x="210" y="156" text-anchor="middle" font-size="9" fill="#555">I2C1_SDA</text>
+<text x="210" y="172" text-anchor="middle" font-size="11" font-weight="bold" fill="#111">PB9</text>
+<text x="270" y="156" text-anchor="middle" font-size="9" fill="#555">masse</text>
+<text x="270" y="172" text-anchor="middle" font-size="11" font-weight="bold" fill="#111">GND</text>
+<text x="620" y="156" text-anchor="middle" font-size="9" fill="#555">USART2_TX</text>
+<text x="620" y="172" text-anchor="middle" font-size="11" font-weight="bold" fill="#111">PA2</text>
+<text x="690" y="156" text-anchor="middle" font-size="9" fill="#555">USART2_RX</text>
+<text x="690" y="172" text-anchor="middle" font-size="11" font-weight="bold" fill="#111">PA3</text>
+<line x1="90" y1="190" x2="90" y2="740" stroke="#e6a100" stroke-width="2.5"/>
+<circle cx="90" cy="190" r="3.5" fill="#e6a100"/>
+<line x1="150" y1="190" x2="150" y2="690" stroke="#d32f2f" stroke-width="2.5"/>
+<circle cx="150" cy="190" r="3.5" fill="#d32f2f"/>
+<line x1="210" y1="190" x2="210" y2="765" stroke="#1e88e5" stroke-width="2.5"/>
+<circle cx="210" cy="190" r="3.5" fill="#1e88e5"/>
+<line x1="270" y1="190" x2="270" y2="870" stroke="#212121" stroke-width="2.5"/>
+<circle cx="270" cy="190" r="3.5" fill="#212121"/>
+<line x1="90" y1="245" x2="105.0" y2="245" stroke="#666" stroke-width="2" stroke-dasharray="4 3"/>
+<polyline points="105.0,245 110.1,245 114.9,240 120.0,250 125.1,240 129.9,250 135.0,245" fill="none" stroke="#666" stroke-width="2" stroke-dasharray="4 3"/>
+<line x1="135.0" y1="245" x2="150" y2="245" stroke="#666" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="120.0" y="233" text-anchor="middle" font-size="9" fill="#444">R1 4,7k</text>
+<line x1="150" y1="245" x2="165.0" y2="245" stroke="#666" stroke-width="2" stroke-dasharray="4 3"/>
+<polyline points="165.0,245 170.1,245 174.9,240 180.0,250 185.1,240 189.9,250 195.0,245" fill="none" stroke="#666" stroke-width="2" stroke-dasharray="4 3"/>
+<line x1="195.0" y1="245" x2="210" y2="245" stroke="#666" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="180.0" y="233" text-anchor="middle" font-size="9" fill="#444">R2 4,7k</text>
+<circle cx="90" cy="245" r="3.5" fill="#e6a100"/>
+<circle cx="150" cy="245" r="3.5" fill="#d32f2f"/>
+<circle cx="210" cy="245" r="3.5" fill="#1e88e5"/>
+<text x="290" y="249" font-size="10" fill="#666">← pull-ups I2C 4,7 kΩ : à ajouter seulement si absents sur la carte</text>
+<rect x="360" y="300" width="240" height="150" rx="8" fill="#f6f6f6" stroke="#444" stroke-width="1.8"/>
+<text x="440" y="340" font-size="15" font-weight="bold" fill="#111">TMP102</text>
+<text x="440" y="360" font-size="11" fill="#333">Température</text>
+<text x="440" y="380" font-size="11" fill="#333">I2C · adresse 0x48</text>
+<text x="440" y="400" font-size="10" fill="#666">ADDR → GND</text>
+<rect x="360" y="480" width="240" height="150" rx="8" fill="#f6f6f6" stroke="#444" stroke-width="1.8"/>
+<text x="440" y="520" font-size="15" font-weight="bold" fill="#111">SHT31</text>
+<text x="440" y="540" font-size="11" fill="#333">Humidité</text>
+<text x="440" y="560" font-size="11" fill="#333">I2C · adresse 0x44</text>
+<text x="440" y="580" font-size="10" fill="#666">ADDR → GND</text>
+<rect x="360" y="660" width="240" height="150" rx="8" fill="#f6f6f6" stroke="#444" stroke-width="1.8"/>
+<text x="440" y="700" font-size="15" font-weight="bold" fill="#111">BH1750</text>
+<text x="440" y="720" font-size="11" fill="#333">Luminosité</text>
+<text x="440" y="740" font-size="11" fill="#333">I2C · adresse 0x23</text>
+<text x="440" y="760" font-size="10" fill="#666">ADDR → GND</text>
+<path d="M 150 330 H 205 a 5 5 0 0 1 10 0 H 265 a 5 5 0 0 1 10 0 H 360" fill="none" stroke="#d32f2f" stroke-width="2.5"/>
+<circle cx="150" cy="330" r="3.5" fill="#d32f2f"/>
+<circle cx="360" cy="330" r="3.5" fill="#fff" stroke="#d32f2f" stroke-width="2"/>
+<text x="368" y="334" font-size="10" fill="#222">VCC</text>
+<path d="M 270 355 H 360" fill="none" stroke="#212121" stroke-width="2.5"/>
+<circle cx="270" cy="355" r="3.5" fill="#212121"/>
+<circle cx="360" cy="355" r="3.5" fill="#fff" stroke="#212121" stroke-width="2"/>
+<text x="368" y="359" font-size="10" fill="#222">GND</text>
+<path d="M 90 380 H 145 a 5 5 0 0 1 10 0 H 205 a 5 5 0 0 1 10 0 H 265 a 5 5 0 0 1 10 0 H 360" fill="none" stroke="#e6a100" stroke-width="2.5"/>
+<circle cx="90" cy="380" r="3.5" fill="#e6a100"/>
+<circle cx="360" cy="380" r="3.5" fill="#fff" stroke="#e6a100" stroke-width="2"/>
+<text x="368" y="384" font-size="10" fill="#222">SCL</text>
+<path d="M 210 405 H 265 a 5 5 0 0 1 10 0 H 360" fill="none" stroke="#1e88e5" stroke-width="2.5"/>
+<circle cx="210" cy="405" r="3.5" fill="#1e88e5"/>
+<circle cx="360" cy="405" r="3.5" fill="#fff" stroke="#1e88e5" stroke-width="2"/>
+<text x="368" y="409" font-size="10" fill="#222">SDA</text>
+<path d="M 270 430 H 360" fill="none" stroke="#212121" stroke-width="2.5"/>
+<circle cx="270" cy="430" r="3.5" fill="#212121"/>
+<circle cx="360" cy="430" r="3.5" fill="#fff" stroke="#212121" stroke-width="2"/>
+<text x="368" y="434" font-size="10" fill="#222">ADDR</text>
+<path d="M 150 510 H 205 a 5 5 0 0 1 10 0 H 265 a 5 5 0 0 1 10 0 H 360" fill="none" stroke="#d32f2f" stroke-width="2.5"/>
+<circle cx="150" cy="510" r="3.5" fill="#d32f2f"/>
+<circle cx="360" cy="510" r="3.5" fill="#fff" stroke="#d32f2f" stroke-width="2"/>
+<text x="368" y="514" font-size="10" fill="#222">VCC</text>
+<path d="M 270 535 H 360" fill="none" stroke="#212121" stroke-width="2.5"/>
+<circle cx="270" cy="535" r="3.5" fill="#212121"/>
+<circle cx="360" cy="535" r="3.5" fill="#fff" stroke="#212121" stroke-width="2"/>
+<text x="368" y="539" font-size="10" fill="#222">GND</text>
+<path d="M 90 560 H 145 a 5 5 0 0 1 10 0 H 205 a 5 5 0 0 1 10 0 H 265 a 5 5 0 0 1 10 0 H 360" fill="none" stroke="#e6a100" stroke-width="2.5"/>
+<circle cx="90" cy="560" r="3.5" fill="#e6a100"/>
+<circle cx="360" cy="560" r="3.5" fill="#fff" stroke="#e6a100" stroke-width="2"/>
+<text x="368" y="564" font-size="10" fill="#222">SCL</text>
+<path d="M 210 585 H 265 a 5 5 0 0 1 10 0 H 360" fill="none" stroke="#1e88e5" stroke-width="2.5"/>
+<circle cx="210" cy="585" r="3.5" fill="#1e88e5"/>
+<circle cx="360" cy="585" r="3.5" fill="#fff" stroke="#1e88e5" stroke-width="2"/>
+<text x="368" y="589" font-size="10" fill="#222">SDA</text>
+<path d="M 270 610 H 360" fill="none" stroke="#212121" stroke-width="2.5"/>
+<circle cx="270" cy="610" r="3.5" fill="#212121"/>
+<circle cx="360" cy="610" r="3.5" fill="#fff" stroke="#212121" stroke-width="2"/>
+<text x="368" y="614" font-size="10" fill="#222">ADDR</text>
+<path d="M 150 690 H 205 a 5 5 0 0 1 10 0 H 265 a 5 5 0 0 1 10 0 H 360" fill="none" stroke="#d32f2f" stroke-width="2.5"/>
+<circle cx="150" cy="690" r="3.5" fill="#d32f2f"/>
+<circle cx="360" cy="690" r="3.5" fill="#fff" stroke="#d32f2f" stroke-width="2"/>
+<text x="368" y="694" font-size="10" fill="#222">VCC</text>
+<path d="M 270 715 H 360" fill="none" stroke="#212121" stroke-width="2.5"/>
+<circle cx="270" cy="715" r="3.5" fill="#212121"/>
+<circle cx="360" cy="715" r="3.5" fill="#fff" stroke="#212121" stroke-width="2"/>
+<text x="368" y="719" font-size="10" fill="#222">GND</text>
+<path d="M 90 740 H 205 a 5 5 0 0 1 10 0 H 265 a 5 5 0 0 1 10 0 H 360" fill="none" stroke="#e6a100" stroke-width="2.5"/>
+<circle cx="90" cy="740" r="3.5" fill="#e6a100"/>
+<circle cx="360" cy="740" r="3.5" fill="#fff" stroke="#e6a100" stroke-width="2"/>
+<text x="368" y="744" font-size="10" fill="#222">SCL</text>
+<path d="M 210 765 H 265 a 5 5 0 0 1 10 0 H 360" fill="none" stroke="#1e88e5" stroke-width="2.5"/>
+<circle cx="210" cy="765" r="3.5" fill="#1e88e5"/>
+<circle cx="360" cy="765" r="3.5" fill="#fff" stroke="#1e88e5" stroke-width="2"/>
+<text x="368" y="769" font-size="10" fill="#222">SDA</text>
+<path d="M 270 790 H 360" fill="none" stroke="#212121" stroke-width="2.5"/>
+<circle cx="270" cy="790" r="3.5" fill="#212121"/>
+<circle cx="360" cy="790" r="3.5" fill="#fff" stroke="#212121" stroke-width="2"/>
+<text x="368" y="794" font-size="10" fill="#222">ADDR</text>
+<line x1="620" y1="190" x2="620" y2="830" stroke="#2e7d32" stroke-width="2.5"/>
+<line x1="690" y1="190" x2="690" y2="830" stroke="#7b1fa2" stroke-width="2.5"/>
+<circle cx="620" cy="190" r="3.5" fill="#2e7d32"/>
+<circle cx="690" cy="190" r="3.5" fill="#7b1fa2"/>
+<rect x="560" y="830" width="160" height="80" rx="8" fill="#fff8e1" stroke="#8a6d00" stroke-width="1.8"/>
+<circle cx="620" cy="830" r="3.5" fill="#fff" stroke="#2e7d32" stroke-width="2"/>
+<circle cx="690" cy="830" r="3.5" fill="#fff" stroke="#7b1fa2" stroke-width="2"/>
+<text x="620" y="848" text-anchor="middle" font-size="11" font-weight="bold" fill="#222">RX</text>
+<text x="690" y="848" text-anchor="middle" font-size="11" font-weight="bold" fill="#222">TX</text>
+<text x="640.0" y="878" text-anchor="middle" font-size="12" font-weight="bold" fill="#5c4500">USB-UART 3,3 V</text>
+<text x="640.0" y="894" text-anchor="middle" font-size="9" fill="#7a6200">(CP2102, FT232…)</text>
+<text x="568" y="864" font-size="10" font-weight="bold" fill="#222">GND</text>
+<line x1="270" y1="870" x2="560" y2="870" stroke="#212121" stroke-width="2.5"/>
+<circle cx="270" cy="870" r="3.5" fill="#212121"/>
+<circle cx="560" cy="870" r="3.5" fill="#fff" stroke="#212121" stroke-width="2"/>
+<line x1="640.0" y1="910" x2="640.0" y2="940" stroke="#555" stroke-width="3"/>
+<text x="648.0" y="930" font-size="10" fill="#555">USB</text>
+<rect x="560" y="940" width="160" height="55" rx="8" fill="#eceff1" stroke="#455a64" stroke-width="1.8"/>
+<text x="640.0" y="964" text-anchor="middle" font-size="14" font-weight="bold" fill="#263238">PC</text>
+<text x="640.0" y="982" text-anchor="middle" font-size="10" fill="#37474f">terminal 115200 8N1</text>
+<text x="40" y="1040" font-size="13" font-weight="bold" fill="#111">Notes (feuille 1)</text>
+<text x="40" y="1062" font-size="11" fill="#333" xml:space="preserve">• Bus I2C partagé : 3 capteurs, 3 adresses 7 bits distinctes (0x48, 0x44, 0x23) — aucun conflit.</text>
+<text x="40" y="1079" font-size="11" fill="#333" xml:space="preserve">• Broches ADDR/ADD0 reliées à GND → adresses 0x48 (TMP102), 0x44 (SHT31), 0x23 (BH1750).</text>
+<text x="40" y="1096" font-size="11" fill="#333" xml:space="preserve">• Pull-ups I2C 4,7 kΩ vers 3V3 (pointillés) : le firmware active aussi les pull-ups</text>
+<text x="40" y="1113" font-size="11" fill="#333" xml:space="preserve">   internes ; vérifier la présence éventuelle de pull-ups sur ta révision de carte.</text>
+<text x="40" y="1130" font-size="11" fill="#333" xml:space="preserve">• PB6/PB9 sont aussi reliées au codec audio embarqué de la Discovery (adresse différente).</text>
+<text x="40" y="1147" font-size="11" fill="#333" xml:space="preserve">• UART : 115200 bauds, 8N1, TX↔RX croisés. Logique 3,3 V uniquement (jamais de 5 V</text>
+<text x="40" y="1164" font-size="11" fill="#333" xml:space="preserve">   sur les broches du STM32).</text>
+<text x="40" y="1181" font-size="11" fill="#333" xml:space="preserve">• Bouton : B1 intégré sur PA0 (pull-down interne activée, interruption EXTI0).</text>
+<text x="40" y="1198" font-size="11" fill="#333" xml:space="preserve">• Recommandé : condensateur de découplage 100 nF au plus près de chaque capteur.</text>
+<text x="40" y="1215" font-size="11" fill="#333" xml:space="preserve">• Sorties de régulation PD12 / PD13 / PD14 : voir feuille 2 (étage de puissance).</text>
+<line x1="30" y1="1268" x2="710" y2="1268" stroke="#bbb" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="370.0" y="1296" text-anchor="middle" font-size="17" font-weight="bold" fill="#111">Feuille 2/2 : étage de puissance (ventilateur, brumisateur, alerte)</text>
+<rect x="40" y="1318" width="660" height="40" rx="8" fill="#e8f0fe" stroke="#274c9b" stroke-width="2"/>
+<text x="640" y="1342" text-anchor="middle" font-size="11" font-weight="bold" fill="#13306d">STM32F4 DISCOVERY</text>
+<line x1="80" y1="1418" x2="705" y2="1418" stroke="#ad1457" stroke-width="3.5"/>
+<text x="108" y="1410" font-size="11" font-weight="bold" fill="#ad1457">+12 V</text>
+<rect x="40" y="1448" width="80" height="100" rx="6" fill="#fce4ec" stroke="#ad1457" stroke-width="1.8"/>
+<text x="80" y="1486" text-anchor="middle" font-size="12" font-weight="bold" fill="#880e4f">Alim.</text>
+<text x="80" y="1502" text-anchor="middle" font-size="12" font-weight="bold" fill="#880e4f">12 V</text>
+<text x="80" y="1518" text-anchor="middle" font-size="9" fill="#880e4f">2 A + fusible</text>
+<text x="48" y="1460" font-size="12" font-weight="bold" fill="#ad1457">+</text>
+<text x="48" y="1542" font-size="14" font-weight="bold" fill="#212121">−</text>
+<line x1="80" y1="1418" x2="80" y2="1448" stroke="#ad1457" stroke-width="3"/>
+<circle cx="80" cy="1418" r="3.5" fill="#ad1457"/>
+<line x1="80" y1="1548" x2="80" y2="1640" stroke="#212121" stroke-width="2.5"/>
+<line x1="80" y1="1640" x2="80" y2="1646" stroke="#212121" stroke-width="2.5"/>
+<line x1="71" y1="1646" x2="89" y2="1646" stroke="#212121" stroke-width="2.5"/>
+<line x1="74" y1="1650" x2="86" y2="1650" stroke="#212121" stroke-width="2.5"/>
+<line x1="77" y1="1654" x2="83" y2="1654" stroke="#212121" stroke-width="2.5"/>
+<text x="170" y="1332" text-anchor="middle" font-size="9" fill="#555">→ ventilateur</text>
+<text x="170" y="1347" text-anchor="middle" font-size="12" font-weight="bold" fill="#111">PD12</text>
+<circle cx="170" cy="1358" r="3.5" fill="#00897b"/>
+<path d="M 170 1358 V 1413 a 5 5 0 0 1 0 10 V 1572 H 182" fill="none" stroke="#00897b" stroke-width="2.5"/>
+<polyline points="182,1572 187.1,1572 191.9,1567 197.0,1577 202.1,1567 206.9,1577 212,1572" fill="none" stroke="#333" stroke-width="2"/>
+<text x="197" y="1563" text-anchor="middle" font-size="9" fill="#333">Rg 100 Ω</text>
+<line x1="212" y1="1572" x2="242" y2="1572" stroke="#00897b" stroke-width="2.5"/>
+<circle cx="226" cy="1572" r="3" fill="#00897b"/>
+<line x1="226" y1="1572" x2="226" y2="1580" stroke="#333" stroke-width="2"/>
+<polyline points="226,1580 226,1585.8 221,1591.2 231,1597.0 221,1602.8 231,1608.2 226,1614" fill="none" stroke="#333" stroke-width="2"/>
+<line x1="226" y1="1614" x2="226" y2="1630" stroke="#333" stroke-width="2"/>
+<line x1="226" y1="1630" x2="250" y2="1630" stroke="#212121" stroke-width="2.5"/>
+<text x="218" y="1602" text-anchor="end" font-size="9" fill="#333">Rp 10 kΩ</text>
+<line x1="242" y1="1556" x2="242" y2="1588" stroke="#333" stroke-width="2.5"/>
+<line x1="250" y1="1556" x2="250" y2="1562" stroke="#333" stroke-width="2.5"/>
+<line x1="250" y1="1567" x2="250" y2="1577" stroke="#333" stroke-width="2.5"/>
+<line x1="250" y1="1582" x2="250" y2="1588" stroke="#333" stroke-width="2.5"/>
+<polygon points="248,1572 255,1568 255,1576" fill="#333"/>
+<text x="260" y="1560" font-size="9" fill="#555">D</text>
+<text x="260" y="1592" font-size="9" fill="#555">S</text>
+<text x="238" y="1552" text-anchor="end" font-size="9" fill="#555">G</text>
+<text x="268" y="1576" font-size="11" font-weight="bold" fill="#111">Q1</text>
+<line x1="250" y1="1588" x2="250" y2="1640" stroke="#212121" stroke-width="2.5"/>
+<circle cx="250" cy="1630" r="3" fill="#212121"/>
+<line x1="250" y1="1640" x2="250" y2="1646" stroke="#212121" stroke-width="2.5"/>
+<line x1="241" y1="1646" x2="259" y2="1646" stroke="#212121" stroke-width="2.5"/>
+<line x1="244" y1="1650" x2="256" y2="1650" stroke="#212121" stroke-width="2.5"/>
+<line x1="247" y1="1654" x2="253" y2="1654" stroke="#212121" stroke-width="2.5"/>
+<line x1="250" y1="1418" x2="250" y2="1448" stroke="#ad1457" stroke-width="3"/>
+<circle cx="250" cy="1418" r="3.5" fill="#ad1457"/>
+<rect x="213" y="1448" width="74" height="50" rx="6" fill="#f6f6f6" stroke="#444" stroke-width="1.8"/>
+<text x="250" y="1469" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#111">Ventilateur</text>
+<text x="250" y="1484" text-anchor="middle" font-size="9" fill="#555">12 V</text>
+<line x1="250" y1="1498" x2="250" y2="1556" stroke="#333" stroke-width="2.5"/>
+<line x1="302" y1="1418" x2="302" y2="1446" stroke="#ad1457" stroke-width="2.5"/>
+<circle cx="302" cy="1418" r="3.5" fill="#ad1457"/>
+<line x1="295" y1="1446" x2="309" y2="1446" stroke="#333" stroke-width="2.5"/>
+<polygon points="302,1447 295,1462 309,1462" fill="#fff" stroke="#333" stroke-width="2"/>
+<line x1="302" y1="1462" x2="302" y2="1538" stroke="#333" stroke-width="2.5"/>
+<line x1="302" y1="1538" x2="250" y2="1538" stroke="#333" stroke-width="2.5"/>
+<circle cx="250" cy="1538" r="3.5" fill="#333"/>
+<circle cx="302" cy="1538" r="3.5" fill="#333"/>
+<text x="312" y="1470" font-size="9" fill="#555">D1</text>
+<text x="312" y="1481" font-size="8" fill="#777">1N4007</text>
+<text x="350" y="1332" text-anchor="middle" font-size="9" fill="#555">→ brumisateur</text>
+<text x="350" y="1347" text-anchor="middle" font-size="12" font-weight="bold" fill="#111">PD13</text>
+<circle cx="350" cy="1358" r="3.5" fill="#ef6c00"/>
+<path d="M 350 1358 V 1413 a 5 5 0 0 1 0 10 V 1572 H 362" fill="none" stroke="#ef6c00" stroke-width="2.5"/>
+<polyline points="362,1572 367.1,1572 371.9,1567 377.0,1577 382.1,1567 386.9,1577 392,1572" fill="none" stroke="#333" stroke-width="2"/>
+<text x="377" y="1563" text-anchor="middle" font-size="9" fill="#333">Rg 100 Ω</text>
+<line x1="392" y1="1572" x2="422" y2="1572" stroke="#ef6c00" stroke-width="2.5"/>
+<circle cx="406" cy="1572" r="3" fill="#ef6c00"/>
+<line x1="406" y1="1572" x2="406" y2="1580" stroke="#333" stroke-width="2"/>
+<polyline points="406,1580 406,1585.8 401,1591.2 411,1597.0 401,1602.8 411,1608.2 406,1614" fill="none" stroke="#333" stroke-width="2"/>
+<line x1="406" y1="1614" x2="406" y2="1630" stroke="#333" stroke-width="2"/>
+<line x1="406" y1="1630" x2="430" y2="1630" stroke="#212121" stroke-width="2.5"/>
+<text x="398" y="1602" text-anchor="end" font-size="9" fill="#333">Rp 10 kΩ</text>
+<line x1="422" y1="1556" x2="422" y2="1588" stroke="#333" stroke-width="2.5"/>
+<line x1="430" y1="1556" x2="430" y2="1562" stroke="#333" stroke-width="2.5"/>
+<line x1="430" y1="1567" x2="430" y2="1577" stroke="#333" stroke-width="2.5"/>
+<line x1="430" y1="1582" x2="430" y2="1588" stroke="#333" stroke-width="2.5"/>
+<polygon points="428,1572 435,1568 435,1576" fill="#333"/>
+<text x="440" y="1560" font-size="9" fill="#555">D</text>
+<text x="440" y="1592" font-size="9" fill="#555">S</text>
+<text x="418" y="1552" text-anchor="end" font-size="9" fill="#555">G</text>
+<text x="448" y="1576" font-size="11" font-weight="bold" fill="#111">Q2</text>
+<line x1="430" y1="1588" x2="430" y2="1640" stroke="#212121" stroke-width="2.5"/>
+<circle cx="430" cy="1630" r="3" fill="#212121"/>
+<line x1="430" y1="1640" x2="430" y2="1646" stroke="#212121" stroke-width="2.5"/>
+<line x1="421" y1="1646" x2="439" y2="1646" stroke="#212121" stroke-width="2.5"/>
+<line x1="424" y1="1650" x2="436" y2="1650" stroke="#212121" stroke-width="2.5"/>
+<line x1="427" y1="1654" x2="433" y2="1654" stroke="#212121" stroke-width="2.5"/>
+<line x1="430" y1="1418" x2="430" y2="1448" stroke="#ad1457" stroke-width="3"/>
+<circle cx="430" cy="1418" r="3.5" fill="#ad1457"/>
+<rect x="393" y="1448" width="74" height="50" rx="6" fill="#f6f6f6" stroke="#444" stroke-width="1.8"/>
+<text x="430" y="1469" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#111">Brumisateur</text>
+<text x="430" y="1484" text-anchor="middle" font-size="9" fill="#555">pompe 12 V</text>
+<line x1="430" y1="1498" x2="430" y2="1556" stroke="#333" stroke-width="2.5"/>
+<line x1="482" y1="1418" x2="482" y2="1446" stroke="#ad1457" stroke-width="2.5"/>
+<circle cx="482" cy="1418" r="3.5" fill="#ad1457"/>
+<line x1="475" y1="1446" x2="489" y2="1446" stroke="#333" stroke-width="2.5"/>
+<polygon points="482,1447 475,1462 489,1462" fill="#fff" stroke="#333" stroke-width="2"/>
+<line x1="482" y1="1462" x2="482" y2="1538" stroke="#333" stroke-width="2.5"/>
+<line x1="482" y1="1538" x2="430" y2="1538" stroke="#333" stroke-width="2.5"/>
+<circle cx="430" cy="1538" r="3.5" fill="#333"/>
+<circle cx="482" cy="1538" r="3.5" fill="#333"/>
+<text x="492" y="1470" font-size="9" fill="#555">D2</text>
+<text x="492" y="1481" font-size="8" fill="#777">1N4007</text>
+<text x="530" y="1332" text-anchor="middle" font-size="9" fill="#555">→ alerte</text>
+<text x="530" y="1347" text-anchor="middle" font-size="12" font-weight="bold" fill="#111">PD14</text>
+<circle cx="530" cy="1358" r="3.5" fill="#c62828"/>
+<path d="M 530 1358 V 1413 a 5 5 0 0 1 0 10 V 1572 H 542" fill="none" stroke="#c62828" stroke-width="2.5"/>
+<polyline points="542,1572 547.1,1572 551.9,1567 557.0,1577 562.1,1567 566.9,1577 572,1572" fill="none" stroke="#333" stroke-width="2"/>
+<text x="557" y="1563" text-anchor="middle" font-size="9" fill="#333">Rg 100 Ω</text>
+<line x1="572" y1="1572" x2="602" y2="1572" stroke="#c62828" stroke-width="2.5"/>
+<circle cx="586" cy="1572" r="3" fill="#c62828"/>
+<line x1="586" y1="1572" x2="586" y2="1580" stroke="#333" stroke-width="2"/>
+<polyline points="586,1580 586,1585.8 581,1591.2 591,1597.0 581,1602.8 591,1608.2 586,1614" fill="none" stroke="#333" stroke-width="2"/>
+<line x1="586" y1="1614" x2="586" y2="1630" stroke="#333" stroke-width="2"/>
+<line x1="586" y1="1630" x2="610" y2="1630" stroke="#212121" stroke-width="2.5"/>
+<text x="578" y="1602" text-anchor="end" font-size="9" fill="#333">Rp 10 kΩ</text>
+<line x1="602" y1="1556" x2="602" y2="1588" stroke="#333" stroke-width="2.5"/>
+<line x1="610" y1="1556" x2="610" y2="1562" stroke="#333" stroke-width="2.5"/>
+<line x1="610" y1="1567" x2="610" y2="1577" stroke="#333" stroke-width="2.5"/>
+<line x1="610" y1="1582" x2="610" y2="1588" stroke="#333" stroke-width="2.5"/>
+<polygon points="608,1572 615,1568 615,1576" fill="#333"/>
+<text x="620" y="1560" font-size="9" fill="#555">D</text>
+<text x="620" y="1592" font-size="9" fill="#555">S</text>
+<text x="598" y="1552" text-anchor="end" font-size="9" fill="#555">G</text>
+<text x="628" y="1576" font-size="11" font-weight="bold" fill="#111">Q3</text>
+<line x1="610" y1="1588" x2="610" y2="1640" stroke="#212121" stroke-width="2.5"/>
+<circle cx="610" cy="1630" r="3" fill="#212121"/>
+<line x1="610" y1="1640" x2="610" y2="1646" stroke="#212121" stroke-width="2.5"/>
+<line x1="601" y1="1646" x2="619" y2="1646" stroke="#212121" stroke-width="2.5"/>
+<line x1="604" y1="1650" x2="616" y2="1650" stroke="#212121" stroke-width="2.5"/>
+<line x1="607" y1="1654" x2="613" y2="1654" stroke="#212121" stroke-width="2.5"/>
+<line x1="610" y1="1418" x2="610" y2="1448" stroke="#ad1457" stroke-width="3"/>
+<circle cx="610" cy="1418" r="3.5" fill="#ad1457"/>
+<rect x="573" y="1448" width="74" height="50" rx="6" fill="#f6f6f6" stroke="#444" stroke-width="1.8"/>
+<text x="610" y="1469" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#111">Alerte</text>
+<text x="610" y="1484" text-anchor="middle" font-size="9" fill="#555">buzzer 12 V</text>
+<line x1="610" y1="1498" x2="610" y2="1556" stroke="#333" stroke-width="2.5"/>
+<line x1="662" y1="1418" x2="662" y2="1446" stroke="#ad1457" stroke-width="2.5"/>
+<circle cx="662" cy="1418" r="3.5" fill="#ad1457"/>
+<line x1="655" y1="1446" x2="669" y2="1446" stroke="#333" stroke-width="2.5"/>
+<polygon points="662,1447 655,1462 669,1462" fill="#fff" stroke="#333" stroke-width="2"/>
+<line x1="662" y1="1462" x2="662" y2="1538" stroke="#333" stroke-width="2.5"/>
+<line x1="662" y1="1538" x2="610" y2="1538" stroke="#333" stroke-width="2.5"/>
+<circle cx="610" cy="1538" r="3.5" fill="#333"/>
+<circle cx="662" cy="1538" r="3.5" fill="#333"/>
+<text x="672" y="1470" font-size="9" fill="#555">D3</text>
+<text x="672" y="1481" font-size="8" fill="#777">1N4007</text>
+<text x="40" y="1700" font-size="13" font-weight="bold" fill="#111">Notes (feuille 2)</text>
+<text x="40" y="1722" font-size="11" fill="#333" xml:space="preserve">• Commande « côté bas » : le MOSFET relie la charge à la masse quand la sortie GPIO passe à 1.</text>
+<text x="40" y="1739" font-size="11" fill="#333" xml:space="preserve">• Rg 100 Ω limite le courant de grille ; Rp 10 kΩ garde le MOSFET bloqué tant que le GPIO est</text>
+<text x="40" y="1756" font-size="11" fill="#333" xml:space="preserve">   en haute impédance (démarrage, reset) : ventilateur et pompe restent coupés au repos.</text>
+<text x="40" y="1773" font-size="11" fill="#333" xml:space="preserve">• Diode de roue libre (1N4007 ou 1N5819) aux bornes de chaque charge inductive (moteur,</text>
+<text x="40" y="1790" font-size="11" fill="#333" xml:space="preserve">   pompe, électrovanne), cathode côté +12 V : elle absorbe la surtension à la coupure.</text>
+<text x="40" y="1807" font-size="11" fill="#333" xml:space="preserve">• MOSFET N « logic-level » (ex. IRLZ44N) : vérifier que Rds(on) est spécifié à Vgs = 3,3 V</text>
+<text x="40" y="1824" font-size="11" fill="#333" xml:space="preserve">   pour le courant visé ; une charge de 0,2 à 0,5 A est largement compatible.</text>
+<text x="40" y="1841" font-size="11" fill="#333" xml:space="preserve">• Masse commune : le GND de l'alim 12 V est relié au GND du STM32. Ne jamais alimenter la</text>
+<text x="40" y="1858" font-size="11" fill="#333" xml:space="preserve">   carte Discovery par le 12 V : elle reste alimentée par son USB.</text>
+<text x="40" y="1875" font-size="11" fill="#333" xml:space="preserve">• Les LED PD12 (verte), PD13 (orange), PD14 (rouge) de la Discovery s'allument en parallèle.</text>
+<text x="40" y="1892" font-size="11" fill="#333" xml:space="preserve">• Hors périmètre : charge secteur (230 V). Elle exige relais/SSR, isolation et compétences.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo2NTg0MjM2Yi04NWUyLTRjOWUtYWIyMC03MTBmYzY1ODY3ODUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaLGMNl9Xb7hhoIas77ZhW3cAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmMDYzYzJiZS1mN2JlLTRjZjktYTdmMy01ODIwMjU0YmY0YzJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoOt8pVydn3CSqmgA5VS4NGwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggvHQhVFoFXoVcV+pNphq1DJ6HQzlILtcXIh2UJbvpVZ6kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaEyGX9xif06AiH4AAbcyvwMAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIMxYfCCwnOPPwCZsh4zrulA/JDLQ9DWVHaPAMDyrg6iCZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GWytZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjY1ODQyMzZiLTg1ZTItNGM5ZS1hYjIwLTcxMGZjNjU4Njc4NS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjBmMjdmZjExLTI3NDQtNGJiMS1iMWJkLTFjYzExOTVkMTQxY3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCC8dCFUWgVehVxX6k2mGrUMnodDOUgu1xciHZQlu+lVnqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggp9Qv9Tnsy3jTeDaUueWlYG35Sm2z+6jxFLp+uIfrPaSiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggr0oiT1NXA5xlQ2XTBomX3nFyxS5wvZNS6a3sl0rWNYR0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQOLCdMvT+ovl4vQ4d/CW/8lM2sHBFz9AOWHBZMI8Vvs+iyEZe6lJjQobrHzARD3Frkr4q3GVr+z4IFl709Szey8=</c2pa:manifest></metadata></svg>
